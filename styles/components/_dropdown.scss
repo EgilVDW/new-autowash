@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+.dropdown {
+  @include text-label-body;
+  @include box;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+
+  &__content {
+    @include text-label-body;
+    background-color: $color-surface;
+    border-radius: $border-radius;
+  }
+
+  &__item {
+    @include text-label-body;
+
+    &:hover {
+      background-color: $color-background;
+      border-radius: $border-radius;
+    }
+  }
+}

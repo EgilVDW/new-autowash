@@ -1,0 +1,72 @@
+
+ 
+ <div
+    class="flex flex-col gap-md"
+>
+    <h1>{{stations.companies.name}}</h1>
+
+    <div>
+
+        <div class="button-box__adress">
+            {{stations.address}}
+        </div>
+
+        <div class="button-box__postal">
+            {{stations.postalCode}},
+            {{stations.city}}
+        </div>
+
+        <div class="button-box__postal">
+            Rengjort af {{user.firstName}} {{user.lastName}}
+        </div>
+
+    </div>
+
+
+    {{>separator text="Før"}}
+    
+
+    <div class="flex flex-wrap gap-md">
+        {{#each beforeImages}}
+            <img src="/{{path}}" alt="Before" style="max-width: 80px;" />
+        {{/each}}
+    </div>
+
+    
+    {{>separator text="Efter"}}
+
+    <div class="flex flex-wrap gap-md">
+        {{#each afterImages}}
+            <img src="/{{path}}" alt="After" style="max-width: 80px;" />
+        {{/each}}
+    </div>
+
+    <div class="flex flex-col gap-md">
+        {{>label text="Rengøringsopgaver"}}
+        <div class="button-box">
+            {{#each tasks}}
+            <li>{{name}}</li>
+            {{/each}}
+        </div>
+    </div>
+
+    <div class="flex flex-col gap-md">
+        {{>label text="Kommentar"}}
+        <div class="button-box">
+            <span class="button-box__comment">
+            {{log.comment}}
+</span>
+        </div>
+    </div>
+    <div class="flex flex-col gap-md">
+    {{>label text="Produkter"}}
+<div class="button-box">
+    {{#each products}}
+    <div class="button-box__product-row">
+        <span class="button-box__product-name">{{product.name}}</span>
+        <span class="button-box__product-amount">{{amount}} {{unit.name}}</span>
+    </div>
+    {{/each}}
+    </div>
+    </div>
+</div> 

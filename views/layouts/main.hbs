@@ -1,0 +1,23 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{{title}}}</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+    <script src="/assets/js/combobox.js" defer></script>
+    <script src="/assets/js/editUser.js" defer></script>
+  </head>
+  <body>
+   {{#if showgraphic}}
+      <img class="graphic" src="/assets/img/logobg.png" alt="grafik" />
+    {{/if}}
+    <div class="mobile-container">
+      {{> header backUrl=backUrl logout=logout isHidden=hideHeader}}
+      {{! Det er her vores forskellige views skal sættes ind }}
+      <main class="page-container">
+        {{{body}}}
+      </main>
+    <script src="/assets/js/dropdownSearch.js"></script>
+
+  </body>
+</html>

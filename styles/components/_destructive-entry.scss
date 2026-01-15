@@ -1,0 +1,40 @@
+@use "../abstracts" as *;
+
+.destructive-entry {
+  display: flex;
+  gap: $spacing-xs;
+  max-width: 100%;
+  height: 3rem;
+
+  &__box {
+    @include box;
+    @include text-label-body;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-xs;
+    width: 100%;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: $border-width solid $color-destructive;
+    width: 3rem;
+    border-radius: $border-radius;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  &__label {
+    white-space: nowrap;
+  }
+
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

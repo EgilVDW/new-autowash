@@ -1,0 +1,6 @@
+@use "../abstracts" as *;
+
+.input {
+    @include box;
+    @include text-label;
+}

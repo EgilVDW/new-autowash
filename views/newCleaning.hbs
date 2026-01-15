@@ -1,0 +1,61 @@
+<div class="flex flex-col gap-xl">
+  <h1>{{title}}</h1>
+  </div>
+  <form action="/new-cleaning" method="POST" enctype="multipart/form-data">
+  {{>separator text="Før billeder"}}
+    <div class="flex flex-col gap-md">
+      <div>
+        <label for="images-before">Upload billeder (valgfrit, max 8 billeder á 10MB)</label>
+        <input 
+          type="file" 
+          id="images-before" 
+          name="beforeImages" 
+          accept="image/*" 
+          multiple
+        >
+      </div>
+      {{>separator text="Efter billeder"}}
+      <div>
+        <label for="images-after">Upload billeder (valgfrit, max 8 billeder á 10MB)</label>
+        <input 
+          type="file" 
+          id="images-after" 
+          name="afterImages" 
+          accept="image/*" 
+          multiple
+        >
+      </div> 
+
+      
+      
+      {{>label for="taskId" text="Opgaver"}}
+      {{>dropdownSearch placeholder="Søg efter opgaver..." id="taskId" items=taskOptions}}
+      {{>label for=comment text="Kommentar"}}
+      {{>comment}}
+      
+      {{>label for="stationId" text="Station"}}
+      <div>
+        {{>dropdown
+          name="stationId"
+          id="stationId"
+          placeholder="Vælg en station"
+          required=true
+          options=stationOptions
+        }}
+      </div>
+
+      {{>label for="productId" text="Produkter"}}
+      {{>dropdownSearch placeholder="Søg efter produkter..." id="productId" items=productOptions}}
+      <div id="selected-products" class="product-rows"></div>
+    
+  
+      <div class="grid grid-cols-2 gap-md">
+      {{>button type="submit" text="Opret rengøring" variant="primary"}}
+			</form>
+			{{> button variant="outline" href="/" text="Annuller"}}
+		</div>
+    
+<script type="application/json" id="unitData">
+  {{{json unitOptions}}}
+</script>
+  </form>

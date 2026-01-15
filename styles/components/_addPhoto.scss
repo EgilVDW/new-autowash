@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+.addphotobox {
+	@include box;
+	display: flex;
+	height: 5rem;
+	width: 5rem;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.image-upload {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.thumbnails {
+	display: flex;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.thumbnail {
+	width: 5rem;
+	height: 5rem;
+	object-fit: cover;
+	border-radius: $border-radius;
+	border: 1px solid $color-border;
+}

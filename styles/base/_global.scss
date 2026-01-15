@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+html {
+  background-color: $color-background;
+  color: $color-foreground;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-body;
+}
+
+body {
+  min-height: 100vh;
+}
+
+h1 {
+  @include text-heading;
+
+  color: $color-primary;
+  font-size: $font-size-xl;
+}
+
+li {
+  @include text-label-body
+}
