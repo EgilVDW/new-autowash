@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-combobox]").forEach((combobox) => {
+    if (combobox.hasAttribute("data-combobox-async")) return;
+
     const input = combobox.querySelector("[data-combobox-input]");
     const content = combobox.querySelector("[data-combobox-content]");
     const results = combobox.querySelector("[data-combobox-results]");

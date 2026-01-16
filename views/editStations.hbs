@@ -1,22 +1,19 @@
 <div class="flex flex-col gap-xl">
 	<h1>{{title}}</h1>
 	<div class="flex flex-col gap-md">
-		<form action="/stations/{{station.id}}" method="POST" class="flex flex-col gap-lg">
-			{{> labeledInput type="text" id="address" name="address" label="Adresse" value=station.address required=true}}
-			{{> labeledInput type="text" id="postal-code" name="postalCode" label="Postnummer" value=station.postalCode required=true}}
-			{{> labeledInput type="text" id="city" name="city" label="By" value=station.city}}
+		<form action="/stations/{{station.id}}" method="POST" data-form="station-form" class="flex flex-col gap-lg">
 			<div class="flex flex-col gap-md">
-				{{>label id="company" text="Vælg firma"}}
-				<select class="dropdown" name="companyId" id="company" required>
+				{{>label for="adressInput" text="Adresse"}}
+				{{>combobox id="address-input" name="addressInput" value=(concat station.address ", " station.postalCode " " station.city) required=true async=true}}
+			</div>
+			<input type="hidden" id="address" name="address" value="{{station.address}}">
+			<input type="hidden" id="postal-code" name="postalCode" value="{{station.postalCode}}">
+			<input type="hidden" id="city" name="city" value="{{station.city}}">
+			<div class="flex flex-col gap-md">
+				{{>label for="company" text="Stations navn"}}
+				<select id="company" name="companyId" required>
 					{{#each companies}}
-
-						<option class="dropdown__item" 
-							value="{{id}}"
-							{{#if (eq id ../station.companyId)}}selected{{/if}}
-							>
-							{{name}}
-						</option>
-
+						<option value="{{id}}">{{name}}</option>
 					{{/each}}
 				</select>
 			</div>

@@ -13,6 +13,7 @@ const stationRoutes = require("./routes/stations");
 const companyRoutes = require("./routes/companies");
 const productRoutes = require("./routes/products");
 const cleaningRoutes = require("./routes/cleaning");
+const addressRoutes = require("./routes/addresses");
 const { isNotAuthenticated } = require("./middleware/auth");
 const fsPromises = require("fs").promises;
 
@@ -84,6 +85,9 @@ app.use(stationRoutes);
 app.use(companyRoutes);
 app.use(productRoutes);
 app.use(cleaningRoutes);
+app.use(addressRoutes);
+
+app.use("/api/addresses", addressRoutes);
 
 app.get("/login", isNotAuthenticated, (req, res) => {
   res.render("login", {

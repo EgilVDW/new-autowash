@@ -4,7 +4,10 @@
     class="combobox__input"
     placeholder="{{placeholder}}"
     autocomplete="off"
+    {{#if value}}value="{{value}}"{{/if}}
+    {{#if required}}required{{/if}}
     data-combobox-input
+    {{#if async}}data-combobox-async{{/if}}
   />
   <div class="combobox__content" data-combobox-content>
     <div class="combobox__results" data-combobox-results>

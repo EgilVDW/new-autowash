@@ -1,9 +1,13 @@
 <div class="flex flex-col gap-xl">
 	<h1>{{title}}</h1>
-	<form action="/add-station" method="POST" class="flex flex-col gap-lg">
-		{{>labeledInput type="text" id="address" name="address" label="Indtast adresse" required=true}}
-		{{>labeledInput type="text" id="postal-code" name="postalCode" label="Indtast postnummer" required=true}}
-		{{>labeledInput type="text" id="city" name="city" label="Indtast by" required=true}}
+	<form action="/add-station" method="POST" data-form="station-form" class="flex flex-col gap-lg">
+		<div class="flex flex-col gap-md">
+			{{>label for="adressInput" text="Indtast adresse"}}
+			{{>combobox id="address-input" name="addressInput" required=true async=true}}
+		</div>
+		<input type="hidden" id="address" name="address">
+		<input type="hidden" id="postal-code" name="postalCode">
+    <input type="hidden" id="city" name="city">
 		<div class="flex flex-col gap-md">
 			{{>label for="company" text="Stations navn"}}
 			<select id="company" name="companyId" required>
