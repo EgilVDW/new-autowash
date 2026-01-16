@@ -84,14 +84,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
       content.style.display = "none";
     });
-
-    if (input.value && postalCodeInput.value && cityInput.value) {
-      console.log(
-        "Form pre-filled:",
-        input.value,
-        postalCodeInput.value,
-        cityInput.value
-      );
-    }
   });
 });
